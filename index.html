@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product Listing — Professional</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <h1>Zumer Technology</h1>
+      <p class="tag">Curated products — clean & modern</p>
+    </div>
+    <div class="header-actions">
+      <div class="cart">🛒 <span id="cartCount">0</span></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Controls / Filters -->
+    <section class="controls">
+      <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products">
+      <select id="ownerFilter">
+        <option value="all">All Owners</option>
+      </select>
+      <input id="maxPrice" type="number" placeholder="Max price" min="0" aria-label="Max price">
+      <button id="applyBtn" class="btn primary">Apply</button>
+      <button id="resetBtn" class="btn">Reset</button>
+    </section>
+
+    <!-- Product Grid -->
+    <section id="productGrid" class="product-grid" aria-live="polite"></section>
+
+    <!-- No results message -->
+    <div id="noResults" class="no-results" hidden>No products found.</div>
+  </main>
+
+  <!-- Product viewer modal (Next / Previous here) -->
+  <div id="productModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card" role="document">
+      <button class="modal-close" id="modalClose" aria-label="Close viewer">&times;</button>
+
+      <div class="modal-body">
+        <img id="modalImage" alt="Product image">
+        <div class="modal-info">
+          <h2 id="modalTitle"></h2>
+          <p class="owner" id="modalOwner"></p>
+          <p class="price" id="modalPrice"></p>
+          <p id="modalDesc" class="desc"></p>
+
+          <div class="modal-actions">
+            <button id="prevBtn" class="btn">⬅ Previous</button>
+            <button id="addCartModal" class="btn primary">Add to Cart</button>
+            <button id="nextBtn" class="btn">Next ➡</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
